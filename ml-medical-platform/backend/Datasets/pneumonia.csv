@@ -1,0 +1,101 @@
+Age,Cough,Fever,Shortness of Breath,Fatigue,Chest Pain,Underlying Health Conditions,Pneumonia
+62,No,Yes,No,Yes,No,Asthma,No
+50,Yes,No,Yes,No,Yes,COPD,No
+45,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+70,No,Yes,No,Yes,No,Heart Disease,Yes
+58,Yes,No,No,Yes,Yes,Hypertension,No
+64,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+33,No,No,No,No,No,None,No
+56,Yes,Yes,Yes,Yes,No,COPD,Yes
+68,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+29,No,No,No,No,No,None,No
+54,No,No,No,No,No,None,No
+60,Yes,Yes,No,Yes,Yes,COPD,No
+44,No,Yes,No,No,No,Hypertension,No
+72,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+49,Yes,No,Yes,No,No,Asthma,No
+63,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+41,No,No,No,No,No,None,No
+51,Yes,No,Yes,Yes,No,Asthma,No
+37,No,No,No,No,No,None,No
+66,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+52,Yes,Yes,No,Yes,No,Asthma,No
+59,No,No,No,No,No,None,No
+45,Yes,No,Yes,No,No,COPD,No
+34,No,No,No,No,No,None,No
+67,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+41,No,No,No,No,No,None,No
+30,No,No,No,No,No,None,No
+46,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+57,Yes,No,Yes,Yes,No,Hypertension,No
+68,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+53,Yes,No,No,Yes,No,Asthma,No
+48,Yes,Yes,Yes,Yes,Yes,Asthma,No
+55,Yes,No,Yes,Yes,No,Hypertension,No
+61,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+32,No,No,No,No,No,None,No
+67,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+70,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+64,No,No,No,No,No,None,No
+29,No,No,No,No,No,None,No
+58,Yes,Yes,No,Yes,No,Hypertension,No
+42,No,No,No,No,No,None,No
+65,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+34,No,No,No,No,No,None,No
+69,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+57,No,No,No,No,No,None,No
+38,Yes,No,Yes,No,No,Asthma,No
+41,No,No,No,No,No,None,No
+64,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+35,No,No,No,No,No,None,No
+48,Yes,Yes,Yes,Yes,No,Asthma,No
+73,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+58,No,No,No,No,No,None,No
+52,Yes,Yes,Yes,Yes,No,Asthma,No
+67,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+31,No,No,No,No,No,None,No
+50,Yes,No,No,Yes,No,COPD,No
+61,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+44,Yes,No,Yes,Yes,No,Asthma,No
+28,No,No,No,No,No,None,No
+68,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+35,No,No,No,No,No,None,No
+29,No,No,No,No,No,None,No
+59,Yes,Yes,No,Yes,No,Hypertension,No
+60,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+57,No,No,No,No,No,None,No
+46,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+64,Yes,Yes,Yes,Yes,Yes,Cancer,Yes
+53,No,No,No,No,No,None,No
+65,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+68,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+56,Yes,No,Yes,No,No,Asthma,No
+39,No,No,No,No,No,None,No
+63,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+58,No,No,No,No,No,None,No
+64,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+69,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+45,No,No,No,No,No,None,No
+59,Yes,No,No,Yes,No,Asthma,No
+62,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+51,No,No,No,No,No,None,No
+42,No,No,No,No,No,None,No
+68,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+62,Yes,Yes,No,Yes,Yes,Hypertension,No
+57,Yes,Yes,Yes,Yes,No,COPD,Yes
+52,Yes,No,Yes,Yes,No,Asthma,No
+64,No,No,No,No,No,None,No
+35,No,No,No,No,No,None,No
+70,Yes,Yes,Yes,Yes,Yes,Heart Disease,Yes
+63,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+46,Yes,No,No,Yes,No,Asthma,No
+55,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+29,No,No,No,No,No,None,No
+61,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+47,No,No,No,No,No,None,No
+60,Yes,Yes,Yes,Yes,Yes,COPD,Yes
+51,Yes,Yes,No,Yes,No,Asthma,No
+40,No,No,No,No,No,None,No
+64,Yes,Yes,Yes,Yes,Yes,Diabetes,Yes
+54,Yes,Yes,No,Yes,No,Hypertension,No
+58,Yes,No,No,Yes,Yes,COPD,No

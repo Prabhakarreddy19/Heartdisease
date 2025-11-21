@@ -1,0 +1,14 @@
+{
+  "name": "ml-medical-platform-backend",
+  "version": "1.0.0",
+  "description": "FastAPI backend for medical ML platform",
+  "scripts": {
+    "start": "python main.py",
+    "dev": "uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "install": "pip install -r requirements.txt",
+    "retrain": "python retrain_model.py"
+  },
+  "keywords": ["fastapi", "machine-learning", "medical", "prediction"],
+  "author": "Medical ML Platform",
+  "license": "MIT"
+}
