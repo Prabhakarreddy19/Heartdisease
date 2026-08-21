@@ -28,8 +28,32 @@ export default function LoginPage() {
         // Simulate API call delay
         await new Promise((resolve) => setTimeout(resolve, 1000))
 
-        // Store user session (replace with real session management)
-        localStorage.setItem("user", JSON.stringify({ email, authenticated: true }))
+        if (typeof window !== "undefined") {
+          // Store basic auth session (placeholder)
+          localStorage.setItem("user", JSON.stringify({ email, authenticated: true }))
+
+          // Ensure dashboard/header & profile can read a consistent user object
+          try {
+            const raw = localStorage.getItem("medml_user")
+            let existing: any = {}
+
+            if (raw) {
+              existing = JSON.parse(raw)
+            }
+
+            const mergedUser = {
+              firstName: existing.firstName || "",
+              lastName: existing.lastName || "",
+              email,
+              role: existing.role || "",
+              organization: existing.organization || "",
+            }
+
+            localStorage.setItem("medml_user", JSON.stringify(mergedUser))
+          } catch (err) {
+            console.error("Failed to sync medml_user from login", err)
+          }
+        }
 
         // Redirect to dashboard
         router.push("/dashboard")

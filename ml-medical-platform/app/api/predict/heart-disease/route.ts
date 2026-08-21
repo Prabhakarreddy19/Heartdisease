@@ -41,7 +41,8 @@ export async function POST(request: NextRequest) {
       "stSlope",
     ]
     for (const field of requiredFields) {
-      if (!data[field as keyof HeartDiseaseData]) {
+      const val = data[field as keyof HeartDiseaseData]
+      if (val === undefined || val === null || val === "") {
         return NextResponse.json({ error: `Missing required field: ${field}` }, { status: 400 })
       }
     }
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
 
 async function callHeartDiseaseModel(data: HeartDiseaseData): Promise<PredictionResponse> {
   try {
-    const fastApiUrl = process.env.FASTAPI_URL || "http://localhost:8000"
+    const fastApiUrl = process.env.FASTAPI_URL || process.env.BACKEND_URL || "http://localhost:8000"
 
     // Transform data to match FastAPI expected format
     const requestData = {

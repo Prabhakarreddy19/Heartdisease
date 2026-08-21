@@ -302,7 +302,7 @@ export default function PDFGenerationPage() {
                       <Checkbox
                         id="charts"
                         checked={includeCharts}
-                        onCheckedChange={setIncludeCharts}
+                        onCheckedChange={(checked) => setIncludeCharts(checked === true)}
                       />
                       <Label htmlFor="charts" className="font-serif">
                         Include Charts and Visualizations
@@ -312,7 +312,7 @@ export default function PDFGenerationPage() {
                       <Checkbox
                         id="recommendations"
                         checked={includeRecommendations}
-                        onCheckedChange={setIncludeRecommendations}
+                        onCheckedChange={(checked) => setIncludeRecommendations(checked === true)}
                       />
                       <Label htmlFor="recommendations" className="font-serif">
                         Include Clinical Recommendations
@@ -322,7 +322,7 @@ export default function PDFGenerationPage() {
                       <Checkbox
                         id="history"
                         checked={includeHistory}
-                        onCheckedChange={setIncludeHistory}
+                        onCheckedChange={(checked) => setIncludeHistory(checked === true)}
                       />
                       <Label htmlFor="history" className="font-serif">
                         Include Patient History

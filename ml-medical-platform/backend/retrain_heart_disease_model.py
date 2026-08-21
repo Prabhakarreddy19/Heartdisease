@@ -1,110 +1,154 @@
 #!/usr/bin/env python3
 """
 Train Heart Disease Prediction Model
+Robust, safe training pipeline for Heart Disease classification
 """
 
-import pandas as pd
+import os
+import sys
 import pickle
+import shutil
+from pathlib import Path
+import pandas as pd
 import numpy as np
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
 
-def train_heart_disease_model():
-    print("Loading heart disease data...")
+def train_heart_disease_model() -> bool:
+    print("=== Heart Disease Model Training Pipeline ===")
     
-    try:
-        # Load the labeled data which contains heart disease information
-        df = pd.read_csv("labeled_data.csv")
-        print(f"Heart disease dataset loaded successfully. Shape: {df.shape}")
-        print("Columns:", df.columns.tolist())
-    except FileNotFoundError:
-        print("Error: labeled_data.csv not found!")
+    # 1. Resolve paths using Pathlib
+    backend_dir = Path(__file__).resolve().parent
+    dataset_candidates = [
+        backend_dir / "Datasets" / "labeled_data.csv",
+        backend_dir / "labeled_data.csv",
+        Path.cwd() / "backend" / "Datasets" / "labeled_data.csv",
+        Path.cwd() / "Datasets" / "labeled_data.csv",
+    ]
+    
+    dataset_path = None
+    for p in dataset_candidates:
+        if p.is_file():
+            dataset_path = p
+            break
+            
+    if dataset_path is None:
+        print("[ERROR] labeled_data.csv not found in any standard path.", file=sys.stderr)
         return False
+        
+    print(f"Loading heart disease dataset from: {dataset_path}")
+    try:
+        df = pd.read_csv(dataset_path)
+    except Exception as e:
+        print(f"[ERROR] Failed to read dataset CSV: {e}", file=sys.stderr)
+        return False
+        
+    if df.empty or len(df) < 10:
+        print(f"[ERROR] Dataset is empty or has too few rows ({len(df)} rows).", file=sys.stderr)
+        return False
+
+    # 2. Validate required columns
+    required_cols = ['Sex', 'ChestPainType', 'RestingECG', 'ExerciseAngina', 'ST_Slope', 'HeartDisease']
+    missing_cols = [c for c in required_cols if c not in df.columns]
+    if missing_cols:
+        print(f"[ERROR] Missing required columns: {missing_cols}", file=sys.stderr)
+        return False
+        
+    print(f"Dataset loaded successfully. Rows: {len(df)}, Columns: {len(df.columns)}")
     
-    print("Preprocessing heart disease data...")
-    
-    # Create a copy to avoid modifying original data
+    # 3. Preprocess data
     df_processed = df.copy()
-    
-    # Encode categorical variables for heart disease prediction
     label_encoders_hd = {}
     categorical_columns = ['Sex', 'ChestPainType', 'RestingECG', 'ExerciseAngina', 'ST_Slope']
     
     for col in categorical_columns:
         if col in df_processed.columns:
             le = LabelEncoder()
+            # Handle null values if any
+            df_processed[col] = df_processed[col].astype(str)
             df_processed[col] = le.fit_transform(df_processed[col])
             label_encoders_hd[col] = le
-            print(f"Encoded {col}: {dict(zip(le.classes_, le.transform(le.classes_)))}")
-    
-    # Define features for heart disease prediction
+            classes_map = {str(cls): int(idx) for idx, cls in enumerate(le.classes_)}
+            print(f"Encoded {col}: {classes_map}")
+            
+    # Feature columns matching prediction schema
     feature_columns = ['Age_In_Days', 'Sex', 'ChestPainType', 'RestingBP', 'RestingECG', 
                       'MaxHR', 'ExerciseAngina', 'Oldpeak', 'ST_Slope', 'slp', 'caa', 'thall']
-    
-    # Check which columns actually exist
     available_features = [col for col in feature_columns if col in df_processed.columns]
-    print(f"Available features: {available_features}")
     
+    if len(available_features) < 5:
+        print(f"[ERROR] Too few available feature columns ({len(available_features)}).", file=sys.stderr)
+        return False
+
     X = df_processed[available_features]
     y = df_processed['HeartDisease']
     
-    print(f"Features: {available_features}")
-    print(f"Feature matrix shape: {X.shape}")
-    print(f"Target distribution: {y.value_counts().to_dict()}")
+    print(f"Features used ({len(available_features)}): {available_features}")
+    print(f"Target distribution: {dict(y.value_counts())}")
     
-    # Split the data
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    # 4. Train/test split and Model Training
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
     
-    print("Training heart disease model...")
-    
-    # Train Random Forest model for heart disease
+    print("Training RandomForest model...")
     rf_model_hd = RandomForestClassifier(n_estimators=100, random_state=42)
     rf_model_hd.fit(X_train, y_train)
     
-    # Evaluate the model
+    # 5. Evaluate Performance
     y_pred = rf_model_hd.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
     
-    print(f"\nHeart Disease Model Performance:")
-    print(f"Accuracy: {accuracy:.4f}")
+    print(f"\nModel Evaluation Accuracy: {accuracy:.4f}")
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
     
-    # Save the heart disease model
-    print("Saving heart disease model...")
-    with open("heart_disease_model.pkl", "wb") as file:
-        pickle.dump(rf_model_hd, file)
+    if accuracy < 0.60:
+        print("[ERROR] Trained model accuracy is unacceptably low (< 60%). Aborting save to protect production.", file=sys.stderr)
+        return False
+        
+    # 6. Model Safety: Atomic Save into pkl/ directory
+    pkl_dir = backend_dir / "pkl"
+    pkl_dir.mkdir(parents=True, exist_ok=True)
     
-    # Save heart disease label encoders
-    with open("heart_disease_label_encoders.pkl", "wb") as file:
-        pickle.dump(label_encoders_hd, file)
+    target_model_path = pkl_dir / "heart_disease_model.pkl"
+    target_encoder_path = pkl_dir / "heart_disease_label_encoders.pkl"
     
-    print("Heart disease model saved successfully as 'heart_disease_model.pkl'")
-    print("Heart disease label encoders saved as 'heart_disease_label_encoders.pkl'")
+    tmp_model_path = pkl_dir / "heart_disease_model.pkl.tmp"
+    tmp_encoder_path = pkl_dir / "heart_disease_label_encoders.pkl.tmp"
     
-    # Test the saved model
-    print("\nTesting saved heart disease model...")
-    with open("heart_disease_model.pkl", "rb") as file:
-        loaded_model = pickle.load(file)
-    
-    # Make a test prediction - example patient data
-    test_features = [[40, 1, 0, 140, 0, 172, 0, 0.0, 0, 1, 0, 1]]  # Example patient
-    test_prediction = loaded_model.predict(test_features)
-    test_proba = loaded_model.predict_proba(test_features)
-    
-    print(f"Test prediction: {test_prediction[0]} (0=No Heart Disease, 1=Heart Disease)")
-    print(f"Prediction probabilities: {test_proba[0]}")
-    
-    return True
+    try:
+        with open(tmp_model_path, "wb") as f:
+            pickle.dump(rf_model_hd, f)
+            
+        with open(tmp_encoder_path, "wb") as f:
+            pickle.dump(label_encoders_hd, f)
+            
+        # Verify tmp files can be unpickled cleanly
+        with open(tmp_model_path, "rb") as f:
+            test_loaded_model = pickle.load(f)
+            
+        with open(tmp_encoder_path, "rb") as f:
+            test_loaded_encoders = pickle.load(f)
+            
+        # Atomic replace
+        shutil.move(str(tmp_model_path), str(target_model_path))
+        shutil.move(str(tmp_encoder_path), str(target_encoder_path))
+        
+        print(f"[SUCCESS] Heart disease model saved safely to {target_model_path}")
+        print(f"[SUCCESS] Label encoders saved safely to {target_encoder_path}")
+        return True
+        
+    except Exception as e:
+        print(f"[ERROR] Failed to save models safely: {e}", file=sys.stderr)
+        if tmp_model_path.exists():
+            tmp_model_path.unlink()
+        if tmp_encoder_path.exists():
+            tmp_encoder_path.unlink()
+        return False
 
 if __name__ == "__main__":
-    print("=== Heart Disease Model Training Script ===")
     success = train_heart_disease_model()
-    
-    if success:
-        print("\n✓ Heart disease model trained successfully!")
-        print("You can now use this model for heart disease predictions.")
-    else:
-        print("\n✗ Heart disease model training failed!")
+    sys.exit(0 if success else 1)

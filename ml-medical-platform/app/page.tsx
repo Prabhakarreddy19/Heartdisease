@@ -40,7 +40,7 @@ export default function HomePage() {
                 Start Predicting
               </Button>
             </Link>
-            <Link href="/demo">
+            <Link href="/dashboard">
               <Button variant="outline" size="lg" className="px-8 bg-transparent">
                 View Demo
               </Button>

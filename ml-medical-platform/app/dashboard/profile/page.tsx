@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { DashboardHeader } from "@/components/dashboard-header"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -29,6 +29,23 @@ interface UserProfile {
   avatar: string
 }
 
+interface StoredUserProfile {
+  firstName?: string
+  lastName?: string
+  email?: string
+  role?: string
+  organization?: string
+}
+
+const formatRoleFromStored = (role: string | undefined): string | undefined => {
+  if (!role) return undefined
+  // Simple formatter: capitalize each word (e.g. "doctor" → "Doctor", "data analyst" → "Data Analyst")
+  return role
+    .split(" ")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ")
+}
+
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false)
   const [profile, setProfile] = useState<UserProfile>({
@@ -46,6 +63,30 @@ export default function ProfilePage() {
     lastActive: "2024-12-15T10:30:00Z",
     avatar: "/placeholder.svg?height=100&width=100",
   })
+
+  // When a user signs up or logs in, we persist basic info in localStorage as "medml_user".
+  // Sync that into the profile view on mount so the UI reflects the current account.
+  useEffect(() => {
+    if (typeof window === "undefined") return
+
+    try {
+      const raw = localStorage.getItem("medml_user")
+      if (!raw) return
+
+      const stored: StoredUserProfile = JSON.parse(raw)
+
+      setProfile((prev) => ({
+        ...prev,
+        firstName: stored.firstName || prev.firstName,
+        lastName: stored.lastName || prev.lastName,
+        email: stored.email || prev.email,
+        role: formatRoleFromStored(stored.role) || prev.role,
+        organization: stored.organization || prev.organization,
+      }))
+    } catch (err) {
+      console.error("Failed to load stored user profile from localStorage", err)
+    }
+  }, [])
 
   const handleInputChange = (field: keyof UserProfile, value: string) => {
     setProfile((prev) => ({ ...prev, [field]: value }))

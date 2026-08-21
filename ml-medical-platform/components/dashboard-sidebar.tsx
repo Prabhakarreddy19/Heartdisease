@@ -12,6 +12,7 @@ import {
   Home,
   FileDown,
   User,
+  Database,
 } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
@@ -41,6 +42,11 @@ const navigation = [
     name: "Pneumonia",
     href: "/dashboard/pneumonia",
     icon: Lungs,
+  },
+  {
+    name: "Datasets",
+    href: "/dashboard/data",
+    icon: Database,
   },
   {
     name: "Analytics",
